@@ -340,26 +340,47 @@ In this task, you will:
 
 __Outcome__: A GitHub repository containing your final files, ready to be shared and reviewed.
 
+**Results**
 
+All Week 3 deliverables are version-controlled in the [advanced-program-in-generative-ai-and-ml](https://github.com/sahaviev/advanced-program-in-generative-ai-and-ml) repository. Work was committed in two pull requests:
 
+1. [PR #1 — WEEK-3: excel homework + initial](https://github.com/sahaviev/advanced-program-in-generative-ai-and-ml/pull/1) — initial repository setup, cleaned Excel dataset (`result/cleaned.xlsx`), and Task 1 screenshots.
+2. [PR #2 — WEEK-3: sql homework](https://github.com/sahaviev/advanced-program-in-generative-ai-and-ml/pull/2) — SQL exercise documentation (`sql-exercise.docx`) and Task 2 query results in this homework file.
+
+Both PRs were merged into `main`, making the repository ready for review and sharing.
 
 ### Submission Checklist (Optional for Practice)
 
-* Use this checklist to review your work before discussion or sharing.
-* Case study objective and data challenges are clearly understood
-* Data cleaning steps and assumptions were clearly applied in Excel
-* SQL queries correctly answer the stated business questions
-* Results interpreted using revenue, volume, and trend-based insights
-* Key data limitations and assumptions identified
-* GitHub repository created and files committed correctly
-* (Optional) Summary or screenshots prepared for sharing
+Use this checklist to review your work before discussion or sharing.
+
+- [x] Case study objective and data challenges are clearly understood
+- [x] Data cleaning steps and assumptions were clearly applied in Excel
+- [x] SQL queries correctly answer the stated business questions
+- [x] Results interpreted using revenue, volume, and trend-based insights
+- [x] Key data limitations and assumptions identified
+- [x] GitHub repository created and files committed correctly
+- [x] (Optional) Summary or screenshots prepared for sharing
 
 ###  Final Reflection
 
 Reflect on the end-to-end workflow and your analytical decisions.
 
-1. What did this case study reveal about the importance of data cleaning before analysis?
-2. How did Excel, SQL, and Git each contribute to reliable decision-making?
-3. Which insights would be most valuable to a sales manager, and why?
-4. What additional data would improve the quality of analysis and recommendations?
-5. How could this workflow be scaled or automated in a real organization?
+1. **What did this case study reveal about the importance of data cleaning before analysis?**
+
+   Raw data had duplicates, inconsistent categories, mixed date formats, and spacing issues. Without cleaning first, aggregations and rankings would be unreliable — for example, the same customer could appear multiple times and inflate spending totals. Cleaning in Excel created a trustworthy foundation before any SQL analysis.
+
+2. **How did Excel, SQL, and Git each contribute to reliable decision-making?**
+
+   Excel handled exploratory cleaning and quick visual checks (pivot tables, top customers). SQL scaled the analysis across normalized tables with joins and aggregations — revenue by category, monthly trends, and customer rankings. Git preserved the full workflow in version control, with separate PRs for Excel and SQL work, so results are reproducible and easy to review.
+
+3. **Which insights would be most valuable to a sales manager, and why?**
+
+   Revenue by category (Electronics at ~$221K vs. Stationery at ~$24K) shows where to focus sales effort. Top customers by spending (e.g. Amy Taylor, Brian Smith) highlight accounts worth retaining. Monthly order trends (peak in May, dip in August–September) support staffing and campaign timing. Average order value by city (Denver highest at ~$973) suggests where high-value selling strategies work best.
+
+4. **What additional data would improve the quality of analysis and recommendations?**
+
+   Product margins, return/cancellation rates, and salesperson or channel attribution would separate revenue from profitability. Customer acquisition dates and repeat-purchase flags would clarify loyalty vs. one-time buyers. Inventory levels and promotion calendars would explain seasonal dips and volume spikes (e.g. why Envelopes lead by units but not revenue).
+
+5. **How could this workflow be scaled or automated in a real organization?**
+
+   Replace manual Excel cleaning with scripted ETL (Python/pandas or dbt) on a schedule. Load data into a warehouse (e.g. Snowflake or BigQuery) and run SQL via dashboards or BI tools. Use CI/CD on Git for query tests and documentation. A pipeline from source systems → staging → analytics tables would keep insights current without repeating manual imports.
